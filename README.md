@@ -80,8 +80,6 @@ Agent Manager запускает внешние CLI-агенты в PTY, чит�
   <a href="new/agents-demo.mp4">
     <img src="docs/assets/agents-demo.gif" alt="Демо Agent Manager: запуск задачи, поток вывода, разрешения и готовый результат" width="760">
   </a>
-  <br>
-  <sub>▶ Демо Agent Manager — клик по превью откроет <a href="new/agents-demo.mp4">new/agents-demo.mp4</a> (17.8 с, 1440×1100)</sub>
 </p>
 
 ### 🔌 Мастерская MCP
