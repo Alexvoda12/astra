@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://astra-assistant-qlu0.netlify.app/">
-    <img src="https://img.shields.io/badge/Website-astra--assistant--qlu0.netlify.app-ffc58a?style=for-the-badge&labelColor=11131b&logo=netlify&logoColor=white" alt="Сайт-витрина Астры">
+    <img src="https://img.shields.io/badge/%D0%A1%D0%B0%D0%B9%D1%82_%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0-astra--assistant--qlu0.netlify.app-ffc58a?style=for-the-badge&labelColor=11131b&logo=netlify&logoColor=white" alt="Сайт проекта Астры">
   </a>
   <img src="https://img.shields.io/badge/Arch_Linux-Hyprland-7c6cff?style=for-the-badge&labelColor=11131b" alt="Arch Linux + Hyprland">
   <img src="https://img.shields.io/badge/Python-3.10+-4fc3f7?style=for-the-badge&labelColor=11131b&logo=python&logoColor=white" alt="Python 3.10+">
@@ -18,7 +18,7 @@
 </p>
 
 <h3 align="center">
-  🌐 <a href="https://astra-assistant-qlu0.netlify.app/">Открыть сайт-витрину Астры →</a>
+  🌐 <a href="https://astra-assistant-qlu0.netlify.app/">Открыть сайт проекта →</a>
 </h3>
 
 > [!WARNING]
@@ -30,7 +30,7 @@
 > - **Скриншоты и GIF в README** сделаны на демо-профиле с вымышленными командами и Mock-агентом. Реальные API-ключи, история, память, дневник и личные данные пользователя в репозиторий не входят.
 
 > [!TIP]
-> **Хочешь сначала посмотреть, как это выглядит?** Открой витрину: **[astra-assistant-qlu0.netlify.app](https://astra-assistant-qlu0.netlify.app/)**.
+> **Хочешь сначала посмотреть, как это выглядит?** Открой сайт проекта: **[astra-assistant-qlu0.netlify.app](https://astra-assistant-qlu0.netlify.app/)**.
 
 ---
 
@@ -264,7 +264,7 @@ python3 -m unittest discover -s tests -v
 - Сторонние JavaScript-библиотеки в `new/vendor/` распространяются по своим лицензиям (см. файлы `LICENSE` рядом с библиотеками).
 - Условия использования 3D-моделей и анимаций указаны в метаданных VRM/VRMA-файлов и рядом с ассетами.
 - Вендоренные Python-пакеты в `new/vendor_py/` распространяются по лицензиям соответствующих пакетов (см. `*.dist-info/METADATA`).
-- Витрина проекта: **[https://astra-assistant-qlu0.netlify.app/](https://astra-assistant-qlu0.netlify.app/)**
+- Сайт проекта: **[https://astra-assistant-qlu0.netlify.app/](https://astra-assistant-qlu0.netlify.app/)**
 
 <p align="center">
   <sub>Сделано с любовью к Arch Linux, Hyprland и голосовым ассистентам ✦</sub>
