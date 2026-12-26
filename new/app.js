@@ -5222,8 +5222,8 @@
     const name = normalizeProfileName(value);
     const greeting = document.getElementById('homeGreeting');
     const profile = document.getElementById('profileName');
-    if (greeting) greeting.textContent = name ? `Привет, ${name}!` : 'Привет, Саша!';
-    if (profile) profile.textContent = name || 'Саша';
+    if (greeting) greeting.textContent = name ? `Привет, ${name}!` : 'Привет!';
+    if (profile) profile.textContent = name || 'Профиль';
     return name;
   };
   const syncSettingsProfileFields = (profile) => {

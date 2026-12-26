@@ -896,7 +896,7 @@
     },
     enterModelStep() {
       if (state.step === 'name') {
-        if (!state.name) state.name = normalizeName(nameInput.value) || 'Саша';
+        if (!state.name) state.name = normalizeName(nameInput.value) || 'Гость';
         enterModelStepNow();
       }
     },
