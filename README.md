@@ -130,16 +130,6 @@ MCP-клиент превращает внешние сервисы в инст�
 
 Пять VRM-моделей с разными образами, VRMA-анимации, танец и синхронизация губ с голосом. Компаньон отображается в веб-интерфейсе и в отдельной комнате-виджете на рабочем столе. Конвертер танцевальных анимаций VMD → VRMA лежит в `new/tools/convert_vmd_dance.py`.
 
-### 🌐 Сайт-витрина
-
-<p align="center">
-  <a href="https://astra-assistant-qlu0.netlify.app/">
-    <img src="docs/assets/screens/site.webp" alt="Сайт-витрина Астры" width="100%">
-  </a>
-</p>
-
-Публичная витрина проекта: **[astra-assistant-qlu0.netlify.app](https://astra-assistant-qlu0.netlify.app/)**. Исходники статического сайта лежат в `new/site/` (точка входа — `index.html`, конфигурация Netlify — `netlify.toml`); публикация выполняется вручную и отдельно от основного приложения.
-
 ### 🧭 Архитектура
 
 <p align="center">
@@ -238,7 +228,6 @@ python3 -m unittest discover -s tests -v
 │   ├── mcp_*.py                # MCP-клиент, каталог, коннекторы и рантайм
 │   ├── agents.json             # встроенные описания CLI-агентов
 │   ├── assets/                 # 3D-модели VRM, анимации VRMA, изображения
-│   ├── site/                   # статическая витрина для Netlify
 │   ├── tests/                  # модульные тесты
 │   ├── vendor/, vendor_py/     # вендоренные JS- и Python-зависимости
 │   └── tools/                  # конвертер танца VMD → VRMA и вспомогательные утилиты
