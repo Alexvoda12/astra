@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Локальные настройки, секреты и данные
+.env
+.env.*
+*.local.json
+new/agents.d/
+*.sqlite
+*.sqlite3
+*.log
+*.pid
+
+# Редакторы и ОС
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Черновики и локальное состояние публикации
+new/animations-review/
+new/site/.netlify/

@@ -1,0 +1,13 @@
+# Бинарные ассеты и видео не показываем в текстовых diff
+*.vrm binary
+*.vrma binary
+*.mp4 binary
+*.webp binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.woff2 binary
+*.mp3 binary
+*.ogg binary
+*.wav binary

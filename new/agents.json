@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "data_dir": "~/.astra_agents",
+  "default_cwd": "~/AstraSandbox",
+  "security": {
+    "allowed_commands": [
+      "codex",
+      "claude",
+      "opencode",
+      "gemini",
+      "python",
+      "python3",
+      "python.exe"
+    ],
+    "denied_commands": [
+      "rm",
+      "rmdir",
+      "del",
+      "format",
+      "mkfs",
+      "dd",
+      "shutdown",
+      "reboot",
+      "poweroff",
+      "sudo",
+      "su",
+      "cmd",
+      "powershell",
+      "pwsh"
+    ],
+    "denied_args": [
+      "--dangerously*",
+      "--yolo*",
+      "--full-auto*",
+      "--auto",
+      "--no-sandbox*"
+    ],
+    "allowed_workdirs": [
+      "~/AstraSandbox",
+      "~",
+      "${app_dir}"
+    ],
+    "denied_workdirs": [
+      "~/.ssh",
+      "~/.gnupg",
+      "~/.aws",
+      "~/.config/gcloud",
+      "~/.config/gh",
+      "~/.azure",
+      "~/.kube",
+      "/etc",
+      "/usr",
+      "/bin",
+      "/sbin",
+      "/lib",
+      "/lib64",
+      "/boot",
+      "/dev",
+      "/proc",
+      "/sys",
+      "/var/lib",
+      "/root",
+      "C:/Windows",
+      "C:/Program Files",
+      "C:/Program Files (x86)"
+    ],
+    "max_sessions": 8
+  },
+  "agents": [
+    {
+      "id": "codex",
+      "name": "Codex CLI",
+      "adapter": "codex",
+      "description": "OpenAI Codex CLI: автономный запуск задач в рабочей папке через codex exec.",
+      "command": "codex",
+      "args": [
+        "exec",
+        "--json",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "workspace-write"
+      ],
+      "prompt_args": ["{prompt}"],
+      "resume_args": [
+        "exec",
+        "resume",
+        "--json",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "workspace-write",
+        "{resume_id}",
+        "{prompt}"
+      ],
+      "continue_args": [
+        "exec",
+        "resume",
+        "--json",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "workspace-write",
+        "--last",
+        "{prompt}"
+      ],
+      "version_args": ["--version"],
+      "env": {
+        "OPENAI_API_KEY": "${env:OPENAI_API_KEY}"
+      },
+      "icon": "i-ai",
+      "color": "#7aa7ff",
+      "enabled": true,
+      "supports_resume": true,
+      "event_format": "ndjson",
+      "use_pty": true,
+      "install_hint": "Установите Codex CLI: npm install -g @openai/codex. Затем авторизуйтесь командой codex login.",
+      "install_command": "npm install -g @openai/codex",
+      "install_url": "https://developers.openai.com/codex/cli/",
+      "default_provider": "openai",
+      "default_model": "",
+      "provider_options": [
+        {"id": "openai", "label": "OpenAI", "models": []},
+        {"id": "ollama", "label": "Ollama (локально, --oss)", "models": ["gpt-oss:20b", "qwen3-coder:30b", "llama3.3"]},
+        {"id": "lmstudio", "label": "LM Studio (локально, --oss)", "models": []}
+      ],
+      "provider_hint": "Провайдер передаётся в Codex как --oss --local-provider (ollama/lmstudio) или -c model_provider=<id> для провайдера из ~/.codex/config.toml. Модель — через --model; пусто — модель Codex по умолчанию."
+    },
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "adapter": "claude",
+      "description": "Anthropic Claude Code CLI в неинтерактивном режиме с потоковым stream-json.",
+      "command": "claude",
+      "args": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose"
+      ],
+      "prompt_args": ["{prompt}"],
+      "resume_args": [
+        "-p",
+        "--resume",
+        "{resume_id}",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "{prompt}"
+      ],
+      "continue_args": [
+        "-p",
+        "--continue",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "{prompt}"
+      ],
+      "version_args": ["--version"],
+      "env": {
+        "ANTHROPIC_API_KEY": "${env:ANTHROPIC_API_KEY}"
+      },
+      "icon": "i-cpu",
+      "color": "#e3a978",
+      "enabled": true,
+      "supports_resume": true,
+      "event_format": "ndjson",
+      "use_pty": true,
+      "install_hint": "Установите Claude Code: npm install -g @anthropic-ai/claude-code. Затем запустите claude и войдите в аккаунт.",
+      "install_command": "npm install -g @anthropic-ai/claude-code",
+      "install_url": "https://docs.anthropic.com/en/docs/claude-code",
+      "default_provider": "anthropic",
+      "default_model": "",
+      "provider_options": [
+        {"id": "anthropic", "label": "Anthropic (напрямую)", "models": ["sonnet", "opus", "haiku", "fable"]},
+        {"id": "bedrock", "label": "Amazon Bedrock", "models": []},
+        {"id": "vertex", "label": "Google Vertex AI", "models": []},
+        {"id": "foundry", "label": "Microsoft Foundry", "models": []}
+      ],
+      "provider_hint": "Провайдер переключает окружение Claude Code: anthropic — напрямую, bedrock — CLAUDE_CODE_USE_BEDROCK=1, vertex — CLAUDE_CODE_USE_VERTEX=1, foundry — CLAUDE_CODE_USE_FOUNDRY=1. Модель — через --model; пусто — модель Claude Code по умолчанию."
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "adapter": "opencode",
+      "description": "OpenCode CLI: запуск задач через opencode run с JSON-потоком событий.",
+      "command": "opencode",
+      "args": [
+        "run",
+        "--format",
+        "json"
+      ],
+      "prompt_args": ["{prompt}"],
+      "resume_args": [
+        "run",
+        "--format",
+        "json",
+        "--session",
+        "{resume_id}",
+        "{prompt}"
+      ],
+      "continue_args": [
+        "run",
+        "--format",
+        "json",
+        "--continue",
+        "{prompt}"
+      ],
+      "version_args": ["--version"],
+      "env": {},
+      "icon": "i-workshop",
+      "color": "#8fd3c7",
+      "enabled": true,
+      "supports_resume": true,
+      "event_format": "ndjson",
+      "use_pty": true,
+      "install_hint": "Установите OpenCode: npm install -g opencode-ai (или по инструкции opencode.ai/docs). Затем выполните opencode auth login.",
+      "install_command": "npm install -g opencode-ai",
+      "install_url": "https://opencode.ai/docs/",
+      "default_provider": "",
+      "default_model": "",
+      "provider_options": [],
+      "provider_labels": {
+        "anymodel": "AnyModel",
+        "ollama-cloud": "Ollama Cloud",
+        "ollama": "Ollama (локально)",
+        "opencode": "OpenCode (Zen)",
+        "openai": "OpenAI",
+        "nvidia": "NVIDIA NIM",
+        "zen-proxy": "Zen Proxy (локальный)"
+      },
+      "list_models_args": ["models"],
+      "list_models_timeout": 15,
+      "models_cache_ttl": 60,
+      "provider_hint": "Провайдер и модель передаются в opencode run как --model <провайдер>/<модель>. Список подтягивается из opencode models. Если оставить пусто — OpenCode использует свою модель по умолчанию (недавно это была Ollama Cloud)."
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini CLI",
+      "adapter": "gemini",
+      "description": "Опциональный Google Gemini CLI. Показывается, даже если CLI не установлен.",
+      "command": "gemini",
+      "args": [
+        "--output-format",
+        "json"
+      ],
+      "prompt_args": ["--prompt", "{prompt}"],
+      "resume_args": [
+        "--resume",
+        "{resume_id}",
+        "--output-format",
+        "json",
+        "--prompt",
+        "{prompt}"
+      ],
+      "version_args": ["--version"],
+      "env": {
+        "GEMINI_API_KEY": "${env:GEMINI_API_KEY}"
+      },
+      "icon": "i-nodes",
+      "color": "#a99bff",
+      "enabled": true,
+      "supports_resume": true,
+      "event_format": "ndjson",
+      "use_pty": true,
+      "install_hint": "Установите Gemini CLI: npm install -g @google/gemini-cli. Затем запустите gemini и войдите в Google-аккаунт.",
+      "install_command": "npm install -g @google/gemini-cli",
+      "install_url": "https://github.com/google-gemini/gemini-cli",
+      "default_provider": "google",
+      "default_model": "",
+      "provider_options": [
+        {"id": "google", "label": "Google AI Studio / Gemini API", "models": ["gemini-2.5-pro", "gemini-2.5-flash"]},
+        {"id": "vertex", "label": "Google Vertex AI", "models": []}
+      ],
+      "provider_hint": "google — Gemini API по умолчанию; vertex — GOOGLE_GENAI_USE_VERTEXAI=true (нужны GOOGLE_CLOUD_PROJECT и GOOGLE_CLOUD_LOCATION в окружении). Модель — через --model; пусто — модель Gemini CLI по умолчанию."
+    },
+    {
+      "id": "mock",
+      "name": "Mock (демо)",
+      "adapter": "mock",
+      "description": "Безопасный тестовый агент без сети: показывает поток, tool call, изменение файла и запрос разрешения.",
+      "command": "${python}",
+      "args": [
+        "${app_dir}/mock_agent_cli.py",
+        "--mode",
+        "demo"
+      ],
+      "prompt_args": ["{prompt}"],
+      "resume_args": [
+        "${app_dir}/mock_agent_cli.py",
+        "--mode",
+        "echo",
+        "--resume",
+        "{resume_id}",
+        "{prompt}"
+      ],
+      "continue_args": [
+        "${app_dir}/mock_agent_cli.py",
+        "--mode",
+        "echo",
+        "{prompt}"
+      ],
+      "version_args": [
+        "${app_dir}/mock_agent_cli.py",
+        "--version"
+      ],
+      "env": {},
+      "icon": "i-agents",
+      "color": "#9aa4b2",
+      "enabled": true,
+      "supports_resume": true,
+      "event_format": "ndjson",
+      "use_pty": true,
+      "install_hint": "Mock-агент входит в комплект Astra и не требует установки.",
+      "default_provider": "local",
+      "default_model": "mock-demo",
+      "provider_options": [
+        {"id": "local", "label": "Локальный Mock (без сети)", "models": ["mock-demo"]}
+      ],
+      "provider_hint": "Mock работает локально и не обращается к сети. Провайдер и модель передаются только для наглядности."
+    }
+  ]
+}
